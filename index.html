@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My 2026 Recap</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Caveat:wght@700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2ff;
+  --ink:#140c3a;
+  --grid:rgba(99,102,241,.14);
+  --orb-a:rgba(0,240,255,.22);
+  --orb-b:rgba(139,92,246,.22);
+  --orb-c:rgba(255,46,126,.18);
+  --surface:rgba(255,255,255,.62);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --bg:#070514;
+    --ink:#f4f0ff;
+    --grid:rgba(0,240,255,.11);
+    --orb-a:rgba(0,240,255,.24);
+    --orb-b:rgba(139,92,246,.28);
+    --orb-c:rgba(255,46,126,.22);
+    --surface:rgba(18,10,54,.68);
+    color-scheme:dark;
+  }
+}
+:root[data-theme=dark]{
+  --bg:#070514;
+  --ink:#f4f0ff;
+  --grid:rgba(0,240,255,.11);
+  --orb-a:rgba(0,240,255,.24);
+  --orb-b:rgba(139,92,246,.28);
+  --orb-c:rgba(255,46,126,.22);
+  --surface:rgba(18,10,54,.68);
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{
+  position:relative;
+  margin:0;
+  overflow-x:hidden;
+  color:var(--ink);
+  font:16px/1.5 system-ui,sans-serif;
+  background:
+    radial-gradient(65vmax 55vmax at 12% 8%, var(--orb-a), transparent 65%),
+    radial-gradient(60vmax 60vmax at 92% 18%, var(--orb-b), transparent 65%),
+    radial-gradient(70vmax 55vmax at 50% 100%, var(--orb-c), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--bg) 88%, #00f0ff 12%), var(--bg) 45%, color-mix(in srgb, var(--bg) 86%, #7b3ff2 14%));
+  background-attachment:fixed;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:-2;
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size:44px 44px;
+  mask-image:radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+  -webkit-mask-image:radial-gradient(ellipse 85% 75% at 50% 25%, #000 35%, transparent 100%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:-20%;
+  pointer-events:none;
+  z-index:-1;
+  background:conic-gradient(from 140deg at 50% 50%, transparent, rgba(0,240,255,.07), transparent 35%, rgba(255,46,126,.07), transparent 70%);
+  filter:blur(48px);
+  animation:holoDrift 18s ease-in-out infinite alternate;
+}
+@keyframes holoDrift{
+  0%{transform:translate3d(-3%, -2%, 0) rotate(0deg) scale(1)}
+  100%{transform:translate3d(3%, 2%, 0) rotate(12deg) scale(1.06)}
+}
+
+h1,h2,h3,.big,#pct{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+.wrap{max-width:980px;margin:auto;padding:24px 18px 80px;text-align:center}
+h1{font-size:clamp(64px,21vw,210px);margin:4vh 0 0;background:linear-gradient(100deg,#ff2e7e,#ffb000,#00b89f,#7b3ff2,#ff2e7e) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 9s linear infinite}
+@keyframes flow{to{background-position:300%}}
+input[type="text"], #name, .note-input, .credit-input{font:15px system-ui,sans-serif;padding:10px 16px;border-radius:99px;border:2px solid #7b3ff2;text-align:center;background:var(--bg);color:var(--ink);max-width:92%}
+select{font:700 14px system-ui,sans-serif;border:2px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 14px;cursor:pointer}
+button{font:700 14px system-ui,sans-serif;border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:10px 18px;cursor:pointer;touch-action:manipulation;transition:transform .15s,background .15s}
+button:active{transform:scale(.96)}
+button.go{background:linear-gradient(90deg,#e0196a,#7b3ff2);border-color:transparent;color:#fff;box-shadow:0 10px 26px #ff2e7e55}
+button.ghost{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+#choose{font-size:19px;padding:16px 34px}
+.fan{display:flex;justify-content:center;margin:32px 0}
+.fan i{width:min(19vw,130px);aspect-ratio:3/4;margin:0 -8px;border:7px solid #fff;border-bottom-width:26px;background:linear-gradient(160deg,var(--a),var(--b));rotate:var(--r);box-shadow:0 12px 26px #0004;animation:bob 3s ease-in-out infinite alternate}
+.fan i:nth-child(even){animation-delay:-1.5s}
+@keyframes bob{to{translate:0 -16px}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:16px 0}
+.panel{margin:24px auto;padding:18px;border-radius:26px;background:var(--surface);backdrop-filter:blur(12px);border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);text-align:center}
+
+/* Interactive Wheel */
+#wheel{width:100%;max-width:620px;height:auto;cursor:pointer;touch-action:manipulation}
+#wheelStrip{display:flex;gap:10px;overflow-x:auto;padding:10px 4px;justify-content:flex-start;scroll-snap-type:x mandatory}
+#wheelStrip figure{flex:0 0 118px;margin:0;padding:5px 5px 0;font-size:16px;rotate:0deg;scroll-snap-align:start}
+
+/* Then vs Now & Contrast */
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:14px;align-items:center}
+.compare figure{rotate:0deg;max-width:280px;margin:auto}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
+.pill{padding:6px 12px;border-radius:99px;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--ink) 10%,transparent)}
+
+/* Reel & Chart */
+.reel{width:100vw;margin:12px 0 24px calc(50% - 50vw);overflow:hidden}
+#reel{display:flex;width:max-content;animation:roll 45s linear infinite}
+#reel img{width:140px;height:140px;object-fit:cover;margin-right:10px;border-radius:70px 70px 14px 14px}
+@keyframes roll{to{transform:translateX(-50%)}}
+#chart{display:flex;align-items:flex-end;gap:4px;font-size:11px;margin:16px 0}
+#chart div{flex:1}#chart b,#chart span{display:block}
+#chart i{display:block;min-height:3px;border-radius:99px;background:linear-gradient(#ff2e7e,#ffb000)}
+
+/* Seasons & Starred Photos */
+section.season{margin-top:32px;padding:20px 14px;border-radius:28px;background:color-mix(in srgb,var(--c) 22%,transparent)}
+h3{font-size:clamp(26px,8vw,56px);margin:0}
+.season-meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin:8px 0 12px}
+.note-input{width:min(420px,92%);text-align:left;padding:8px 14px;border-color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin:16px 0}
+figure{position:relative;margin:0;padding:6px 6px 0;background:#fff;color:#1a0f4e;font:700 20px Caveat,cursive;box-shadow:0 8px 20px #0003;rotate:-2deg;cursor:pointer;transition:scale .2s}
+figure:nth-child(even){rotate:2deg}figure:hover,figure:focus{scale:1.05}
+figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.star-btn{position:absolute;top:10px;right:10px;width:30px;height:30px;padding:0;border:none;border-radius:50%;background:rgba(18,10,54,.65);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;z-index:2}
+.star-btn.on{background:#ffb000;color:#1a0f4e}
+
+/* Cards */
+#cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px 4px 24px;-webkit-overflow-scrolling:touch}
+#cards div{flex:0 0 min(78vw,280px);margin:auto;scroll-snap-align:center}
+#cards canvas{display:block;width:100%;border-radius:24px;box-shadow:0 14px 30px #0005;margin-bottom:8px}
+
+/* Fullscreen overlays */
+#show,#load,#collageModal{position:fixed;inset:0;background:#120a36;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(52px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));z-index:5}
+#collageModal{z-index:6;overflow:auto;justify-content:flex-start}
+#slide{max-width:100%;max-height:78%;border:8px solid #fff;animation:zoom 2.8s ease-out both}
+@keyframes zoom{from{scale:.85;rotate:-3deg;opacity:0}25%{opacity:1}}
+.big{font-size:clamp(28px,7vw,60px);max-width:16em}
+#close,#collageClose{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));right:12px;color:#fff;border-color:#fff}
+#peek{width:180px;height:180px;object-fit:cover;border:8px solid #fff;rotate:-4deg}
+#pct{font-size:56px}
+#msg{position:fixed;left:50%;translate:-50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));width:max-content;max-width:92%;margin:0;padding:10px 16px;border-radius:12px;background:var(--ink);color:var(--bg);z-index:9;font-size:14px}
+#msg:empty{display:none}
+#stage{flex:1;min-height:0;width:100%;max-width:100%;object-fit:contain}
+.show-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.show-actions button{color:#fff;border-color:#fff}
+
+/* Junk-Journal Collage Studio */
+.collage-board{position:relative;width:min(94vw,680px);aspect-ratio:4/5;background:#f8f3e8;border-radius:16px;overflow:hidden;box-shadow:0 20px 50px #0008;touch-action:none;margin:10px auto}
+.c-item{position:absolute;cursor:grab;user-select:none;touch-action:none;transform-origin:center}
+.c-item:active{cursor:grabbing}
+.c-photo{width:140px;padding:6px 6px 22px;background:#fff;box-shadow:0 8px 18px #0003}
+.c-photo img{width:100%;aspect-ratio:1;object-fit:cover;display:block;pointer-events:none}
+.c-tape{width:110px;height:28px;background:rgba(255,212,102,.72);box-shadow:0 2px 6px #0002;border-left:2px dashed rgba(0,0,0,.15);border-right:2px dashed rgba(0,0,0,.15)}
+.c-sticker{font-size:44px;line-height:1;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.c-text{font:700 28px Caveat,cursive;color:#1a0f4e;background:rgba(255,255,255,.85);padding:4px 12px;border-radius:8px;box-shadow:0 4px 10px #0002}
+.c-stamp{font:700 13px 'JetBrains Mono',monospace;color:#c92a2a;border:2px solid #c92a2a;padding:4px 8px;border-radius:4px;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.55)}
+
+/* Co-op summary */
+.coop-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:12px;text-align:left}
+.coop-card{padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--ink) 8%,transparent);font-size:14px}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  body{background-attachment:scroll}
+  body::after{animation:none}
+}
+</style>
+</head>
+<body>
+<input id="pick" type="file" accept="image/*" multiple hidden>
+<input id="coopImport" type="file" accept="application/json,.json" hidden>
+
+<main id="home" class="wrap">
+<h1>2026</h1>
+<h2>Your year, replayed</h2>
+<p>Pick as many photos as you like. Your recap builds itself — privately on your device.</p>
+<p><input id="name" type="text" placeholder="Your name (optional)" aria-label="Your name" maxlength="20"></p>
+<p><label>Music for your story (optional)<br><input id="music" type="file" accept="audio/*"></label></p>
+<p><input id="musicCredit" class="credit-input" type="text" placeholder="Song / Artist credit for video (optional)" maxlength="50"></p>
+<button id="choose" class="go">Choose photos</button> <button id="resume" hidden>Open my saved recap</button>
+<div class="fan" aria-hidden="true"><i style="--a:#ffb000;--b:#ff2e7e;--r:-14deg"></i><i style="--a:#4c7dff;--b:#00b89f;--r:-6deg"></i><i style="--a:#ff2e7e;--b:#7b3ff2;--r:2deg"></i><i style="--a:#00b89f;--b:#ffb000;--r:9deg"></i><i style="--a:#7b3ff2;--b:#4c7dff;--r:15deg"></i></div>
+<p><small>Your photos stay on your device and are remembered in this browser until you press Start over.</small></p>
+</main>
+
+<main id="recap" class="wrap" hidden>
+<h2 id="title"></h2><p id="intro"></p>
+<div class="bar">
+  <select id="ratio" aria-label="Video aspect ratio">
+    <option value="9:16">9:16 Reels/Shorts</option>
+    <option value="4:5">4:5 Feed</option>
+    <option value="1:1">1:1 Square</option>
+  </select>
+  <button id="play" class="go">Play recap</button>
+  <button id="ai" hidden>Write my story with AI</button>
+  <button id="save">Save poster</button>
+  <button id="more">Add photos</button>
+  <button id="reset">Start over</button>
+</div>
+<div class="bar">
+  <button id="exportCoop" class="ghost">Export Co-op JSON</button>
+  <button id="importCoopBtn" class="ghost">Import Friend Recap</button>
+  <span id="starCount" class="pill">★ 0 Director’s Cut picks</span>
+</div>
+
+<div id="coopPanel" class="panel" hidden>
+  <h3>Co-op Recap</h3>
+  <p>Side-by-side comparison of your year and your friend’s imported recap manifest.</p>
+  <div id="coopGrid" class="coop-grid"></div>
+</div>
+
+<h2>Your cards</h2>
+<p>Swipe for your Aura, Personality, Top Months, and itemized <strong>Year Receipt</strong>.</p>
+<div id="cards"></div>
+
+<div class="panel">
+  <h2>Interactive Year Wheel</h2>
+  <p>Tap any week dot on the wheel to inspect that week’s memories.</p>
+  <canvas id="wheel" width="700" height="700" role="img" aria-label="Your photos arranged around the year by date"></canvas>
+  <p id="wheelLabel" class="pill">Tap a week on the wheel</p>
+  <div id="wheelStrip" hidden></div>
+</div>
+
+<p id="stats"></p>
+
+<div id="thenNow" class="panel" hidden>
+  <h2>Then vs. Now</h2>
+  <div id="thenNowGrid" class="compare"></div>
+  <div id="timeStats" class="pill-row"></div>
+</div>
+
+<div class="reel" aria-hidden="true"><div id="reel"></div></div>
+<div id="chart"></div>
+<div id="seasons"></div>
+<h2 id="closing"></h2>
+</main>
+
+<div id="load" hidden role="status"><img id="peek" alt=""><div id="pct"></div><p id="count"></p></div>
+<p id="msg" role="status"></p>
+
+<div id="show" hidden role="dialog" aria-label="Recap slideshow">
+  <button id="close">Close</button>
+  <img id="slide" alt="">
+  <p id="cap"></p>
+  <canvas id="stage" width="720" height="1280" aria-label="Your 2026 story"></canvas>
+  <div class="show-actions">
+    <button id="favNow" type="button">★ Favorite frame</button>
+    <button id="rec" type="button">Save video</button>
+  </div>
+</div>
+
+<div id="collageModal" hidden role="dialog" aria-label="Scrapbook Collage Studio">
+  <button id="collageClose" type="button">Close</button>
+  <h2 id="collageTitle" style="margin:6px 0">Scrapbook Spread</h2>
+  <p style="margin:0 0 8px;font-size:14px;opacity:.85">Drag photos, tape, stickers, captions & stamps. Tap Export when ready.</p>
+  <div class="bar" style="margin:6px 0">
+    <button id="cAddTape" type="button" style="color:#fff;border-color:#fff">+ Tape</button>
+    <button id="cAddSticker" type="button" style="color:#fff;border-color:#fff">+ Sticker</button>
+    <button id="cAddNote" type="button" style="color:#fff;border-color:#fff">+ Caption</button>
+    <button id="cAddStamp" type="button" style="color:#fff;border-color:#fff">+ Date Stamp</button>
+    <button id="cExport" type="button" class="go">Export Spread PNG</button>
+  </div>
+  <div id="collageBoard" class="collage-board"></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const M='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+const S=[['Winter',[0,1],'#4c6ef5'],['Summer',[2,3,4,5],'#d9820a'],['Monsoon',[6,7,8],'#0f8b8d'],['Autumn',[9,10],'#d6336c'],['Year end',[11],'#7c4dff']];
+const STICKERS=['✨','🌸','🎧','📸','🌙','☀️','💖','🔥','☕','🌿','🎉','⭐'];
+let photos=[],story={},timer,busy=false,sample,downloads,weeksCache=[];
+let starred=new Set(JSON.parse(localStorage.getItem('recap2026_stars')||'[]'));
+let chapterNotes=JSON.parse(localStorage.getItem('recap2026_notes')||'{}');
+let activeScenePhoto=null;
+
+const canvas=(w,h)=>Object.assign(document.createElement('canvas'),{width:Math.round(w)||1,height:Math.round(h)||1});
+const toBlob=(c,type)=>new Promise(r=>c.toBlob(r,type,.86));
+const inSeason=m=>photos.filter(p=>m.includes(p.date.getMonth()));
+const spread=(a,n)=>a.length<=n?a:Array.from({length:n},(_,i)=>a[Math.floor(i*a.length/n)]);
+const line=name=>chapterNotes[name]?.trim() || (typeof story.seasons?.[name]==='string'?story.seasons[name]:'');
+function el(tag,text,parent){const e=document.createElement(tag);e.textContent=text??'';parent?.append(e);return e}
+function toast(t,ms=4500){$('msg').textContent=t;clearTimeout(toast._t);if(t)toast._t=setTimeout(()=>$('msg').textContent='',ms)}
+function saveStars(){localStorage.setItem('recap2026_stars',JSON.stringify([...starred]));$('starCount').textContent=`★ ${starred.size} Director’s Cut picks`}
+function toggleStar(key){if(starred.has(key))starred.delete(key);else starred.add(key);saveStars()}
+
+async function saveFile(filename, blob){
+  if(downloads){await downloads.save({filename,data:blob});return}
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+}
+
+// Date taken (preserving hours when present in EXIF)
+async function dateOf(f){
+  try{
+    const head=new TextDecoder('latin1').decode(await f.slice(0,131072).arrayBuffer());
+    const exif=head.match(/20\d\d:[01]\d:[0-3]\d [0-2]\d:[0-5]\d:[0-5]\d/g);
+    if(exif){
+      const s=exif.sort()[0];
+      return {d:new Date(+s.slice(0,4),s.slice(5,7)-1,+s.slice(8,10),+s.slice(11,13),+s.slice(14,16)),hasTime:true};
+    }
+  }catch{}
+  const n=f.name.match(/(?<!\d)(20\d\d)[-_]?(0[1-9]|1[0-2])[-_]?(0[1-9]|[12]\d|3[01])(?!\d)/);
+  if(n)return {d:new Date(+n[1],n[2]-1,+n[3],12,0),hasTime:false};
+  const fd=new Date(f.lastModified||Date.now());
+  return {d:fd,hasTime:true};
+}
+
+async function decodeImage(file){
+  if(window.createImageBitmap){
+    try{return await createImageBitmap(file,{imageOrientation:'from-image'})}catch{}
+    try{return await createImageBitmap(file)}catch{}
+  }
+  return await new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(file),img=new Image();
+    img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('decode failed'))};
+    img.src=url;
+  });
+}
+
+async function add(files){
+  const list=[...files];
+  if(busy||!list.length)return;
+  busy=true;$('load').hidden=false;$('peek').hidden=true;toast('');
+  let bad=0,i=0,added=0,dup=0;
+  for(const f of list){
+    $('pct').textContent=Math.round(i/list.length*100)+'%';
+    $('count').textContent=`Building your recap: photo ${++i} of ${list.length}`;
+    const key=`${f.name}|${f.size}|${f.lastModified}`;
+    if(photos.some(p=>p.key===key)){dup++;continue}
+    try{
+      const {d:date,hasTime}=await dateOf(f);
+      const bmp=await decodeImage(f);
+      const w=bmp.width||bmp.naturalWidth,h=bmp.height||bmp.naturalHeight;
+      const k=Math.min(1,800/Math.max(w,h));
+      const c=canvas(w*k,h*k);
+      c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+      if(bmp.close)bmp.close();
+      const dot=canvas(1,1).getContext('2d');
+      dot.imageSmoothingQuality='high';dot.drawImage(c,0,0,1,1);
+      const rgb=[...dot.getImageData(0,0,1,1).data.slice(0,3)],mean=(rgb[0]+rgb[1]+rgb[2])/3;
+      const vivid=rgb.map(v=>Math.round(Math.max(0,Math.min(255,mean+(v-mean)*1.7))));
+      const blob=await toBlob(c,'image/jpeg');
+      const url=URL.createObjectURL(blob);
+      const color=`rgb(${vivid})`;
+      photos.push({key,date,hasTime,blob,url,color});
+      store('readwrite',os=>{os.put({key,date,hasTime,blob,color})});
+      added++;$('peek').src=url;$('peek').hidden=false;
+    }catch{bad++}
+  }
+  photos.sort((a,b)=>a.date-b.date);
+  busy=false;$('load').hidden=true;
+  if(added||dup){if(added)story={};if(location.hash==='#recap')route();else location.hash='recap';scrollTo(0,0);play()}
+  toast([dup&&`Already added: ${dup}.`,bad&&`Couldn’t open: ${bad}. Try JPG or PNG.`].filter(Boolean).join(' '),6000);
+}
+
+function route(){
+  const on=location.hash==='#recap'&&photos.length>0;
+  $('home').hidden=on;$('recap').hidden=!on;
+  if(on)render();else stop();
+}
+
+function weekIndex(d){
+  const start=new Date(d.getFullYear(),0,1);
+  return Math.max(0,Math.min(51,Math.floor((d-start)/6048e5)));
+}
+
+function wheel(){
+  const x=$('wheel').getContext('2d'),ink=getComputedStyle(document.body).color,turn=2*Math.PI;
+  const at=(f,r)=>[350+r*Math.cos(f*turn-turn/4),350+r*Math.sin(f*turn-turn/4)];
+  x.clearRect(0,0,700,700);
+  x.strokeStyle=ink;x.globalAlpha=.2;x.beginPath();x.arc(350,350,108,0,turn);x.stroke();x.globalAlpha=1;
+  weeksCache=Array.from({length:52},()=>[]);
+  for(const p of photos)weeksCache[weekIndex(p.date)].push(p);
+  const step=Math.min(24,170/Math.max(1,...weeksCache.map(w=>w.length)));
+  weeksCache.forEach((w,k)=>w.forEach((p,j)=>{
+    x.fillStyle=p.color;x.beginPath();x.arc(...at(k/52,125+j*step),Math.max(3,Math.min(11,step*.6)),0,turn);x.fill();
+  }));
+  x.fillStyle=ink;x.textAlign='center';x.textBaseline='middle';
+  x.font='700 20px Unbounded,sans-serif';
+  M.forEach((m,i)=>x.fillText(m,...at((i+.5)/12,322)));
+  x.font='800 56px Unbounded,sans-serif';x.fillText(photos.length,350,338);
+  x.font='700 34px Caveat,cursive';x.fillText('memories',350,390);
+}
+
+// Interactive wheel click/scrubbing
+$('wheel').onclick=e=>{
+  const rect=$('wheel').getBoundingClientRect();
+  const cx=(e.clientX-rect.left)*(700/rect.width)-350;
+  const cy=(e.clientY-rect.top)*(700/rect.height)-350;
+  const dist=Math.hypot(cx,cy);
+  if(dist<90||dist>340)return;
+  let angle=Math.atan2(cy,cx)+Math.PI/2;
+  if(angle<0)angle+=2*Math.PI;
+  const wk=Math.floor((angle/(2*Math.PI))*52)%52;
+  // Find exact or nearest populated week
+  let chosen=wk;
+  if(!weeksCache[wk]?.length){
+    for(let d=1;d<=4;d++){
+      if(weeksCache[(wk+d)%52]?.length){chosen=(wk+d)%52;break}
+      if(weeksCache[(wk-d+52)%52]?.length){chosen=(wk-d+52)%52;break}
+    }
+  }
+  const items=weeksCache[chosen]||[];
+  const strip=$('wheelStrip');
+  if(!items.length){
+    $('wheelLabel').textContent=`Week ${wk+1}: no photos`;
+    strip.hidden=true;return;
+  }
+  $('wheelLabel').textContent=`Week ${chosen+1} · ${items.length} photo${items.length>1?'s':''} (${items[0].date.toLocaleDateString(undefined,{month:'short',day:'numeric'})})`;
+  strip.replaceChildren(...items.map(card));
+  strip.hidden=false;
+};
+
+function view(p){
+  clearTimeout(timer);
+  activeScenePhoto=p;
+  $('stage').hidden=$('rec').hidden=$('favNow').hidden=true;
+  $('slide').hidden=false;$('slide').src=p.url;
+  $('cap').textContent=p.date.toDateString();$('cap').className='';
+  $('show').hidden=false;$('show').onclick=stop;$('close').focus();
+}
+
+function card(p){
+  const f=el('figure'),im=el('img','',f);
+  im.src=p.url;im.loading='lazy';im.alt='';
+  el('figcaption',p.date.toLocaleDateString(undefined,{day:'numeric',month:'short'}),f);
+  const star=el('button',starred.has(p.key)?'★':'☆',f);
+  star.className='star-btn'+(starred.has(p.key)?' on':'');
+  star.title='Toggle Director’s Cut star';
+  star.setAttribute('aria-label','Toggle favorite for Director’s Cut');
+  star.onclick=e=>{
+    e.stopPropagation();
+    toggleStar(p.key);
+    star.textContent=starred.has(p.key)?'★':'☆';
+    star.classList.toggle('on',starred.has(p.key));
+  };
+  f.tabIndex=0;f.onclick=()=>view(p);f.onkeydown=e=>{if(e.key==='Enter')view(p)};
+  return f;
+}
+
+function longestStreak(list){
+  const uniq=[...new Set(list.map(p=>p.date.toISOString().slice(0,10)))].sort();
+  let best=0,cur=0,prev=null;
+  for(const iso of uniq){
+    const d=new Date(iso);
+    if(prev&&(d-prev)===864e5)cur++;else cur=1;
+    best=Math.max(best,cur);prev=d;
+  }
+  return best;
+}
+
+function timeBreakdown(){
+  let morning=0,afternoon=0,golden=0,night=0;
+  for(const p of photos){
+    const h=p.date.getHours();
+    if(h>=5&&h<12)morning++;
+    else if(h>=12&&h<17)afternoon++;
+    else if(h>=17&&h<20)golden++;
+    else night++;
+  }
+  return {morning,afternoon,golden,night};
+}
+
+function renderThenNow(){
+  if(photos.length<2){$('thenNow').hidden=true;return}
+  $('thenNow').hidden=false;
+  const first=photos[0],last=photos[photos.length-1];
+  const makeBox=(label,p)=>{
+    const d=el('div');
+    el('strong',label,d);
+    d.append(card(p));
+    return d;
+  };
+  $('thenNowGrid').replaceChildren(makeBox('First of 2026',first),makeBox('Latest of 2026',last));
+  const tb=timeBreakdown();
+  $('timeStats').replaceChildren(
+    ...[`Morning: ${tb.morning}`,`Afternoon: ${tb.afternoon}`,`Golden hour: ${tb.golden}`,`Late night: ${tb.night}`,`Longest streak: ${longestStreak(photos)}d`]
+      .map(t=>{const s=el('span',t);s.className='pill';return s})
+  );
+}
+
+function render(){
+  const counts=M.map((_,m)=>inSeason([m]).length),max=Math.max(...counts,1);
+  $('stats').textContent=`Photos: ${photos.length}. Months captured: ${counts.filter(Boolean).length}. Busiest month: ${M[counts.indexOf(max)]}.`;
+  $('title').textContent=story.title||'Your year in colour';
+  $('intro').textContent=story.intro||'Every dot is one of your photos.';
+  $('closing').textContent=story.closing||'Hello, 2027.';
+  saveStars();
+  wheel();
+  renderThenNow();
+  document.fonts.ready.then(renderCards);
+  let reel=spread(photos,20);
+  while(reel.length<10)reel=reel.concat(reel);
+  $('reel').replaceChildren(...[...reel,...reel].map(p=>{const i=el('img');i.src=p.url;i.alt='';return i}));
+  $('chart').replaceChildren(...counts.map((n,m)=>{const d=el('div');el('b',n||'',d);el('i','',d).style.height=n/max*100+'px';el('span',M[m],d);return d}));
+  $('seasons').replaceChildren();
+  for(const [name,months,color] of S){
+    const set=inSeason(months);
+    if(!set.length)continue;
+    const sec=el('section','',$('seasons'));
+    sec.className='season';
+    sec.style.setProperty('--c',color);
+    el('h3',name,sec);
+    const dayCounts={};
+    for(const p of set){const k=p.date.toLocaleDateString('en-IN',{day:'numeric',month:'short'});dayCounts[k]=(dayCounts[k]||0)+1}
+    const sortedDays=Object.entries(dayCounts).sort((a,b)=>b[1]-a[1]);
+    const busiest=sortedDays[0],quietest=sortedDays.at(-1);
+    const meta=el('div','',sec);meta.className='season-meta';
+    const bPill=el('span',`Peak: ${busiest[0]} (${busiest[1]})`,meta);bPill.className='pill';
+    if(sortedDays.length>1){const qPill=el('span',`Quietest: ${quietest[0]} (${quietest[1]})`,meta);qPill.className='pill'}
+    const colBtn=el('button','Open Scrapbook Collage',meta);
+    colBtn.onclick=()=>openCollage(name,set);
+    const note=el('input','',sec);
+    note.type='text';note.className='note-input';
+    note.placeholder=`Why ${name} mattered (1-line chapter note)...`;
+    note.value=chapterNotes[name]||'';
+    note.oninput=()=>{chapterNotes[name]=note.value;localStorage.setItem('recap2026_notes',JSON.stringify(chapterNotes))};
+    el('p',line(name)||`Photos: ${set.length}`,sec);
+    const grid=el('div','',sec);grid.className='grid';
+    grid.replaceChildren(...spread(set,8).map(card));
+    if(set.length>8){const b=el('button',`Show all ${set.length}`,sec);b.onclick=()=>{grid.replaceChildren(...set.map(card));b.remove()}}
+  }
+}
+
+const AURAS={'Rose Rush':['#ff2e7e','#6d0f48','Bold, warm and full of heart'],'Marigold Glow':['#ff8a00','#a81d52','Warm and festive'],'Golden Hour':['#e8a400','#c2410c','Bright and hopeful'],'Leaf Calm':['#00a58e','#064a30','Fresh and unhurried'],'Monsoon Blue':['#4c7dff','#101a5c','Cool and deep'],'Violet Dream':['#9b5cff','#250856','A little magical'],'Midnight Mist':['#4b4bb5','#08081f','Night lights and quiet moments'],'Cloud Calm':['#7f97b3','#323d55','Soft, simple and clear']};
+function auraOf(color){
+  const [r,g,b]=color.match(/\d+/g).map(Number),max=Math.max(r,g,b),d=max-Math.min(r,g,b);
+  if(max<70)return 'Midnight Mist';
+  if(d<35)return 'Cloud Calm';
+  const h=(60*(max===r?(g-b)/d:max===g?(b-r)/d+2:(r-g)/d+4)+360)%360;
+  return h<20||h>=330?'Rose Rush':h<45?'Marigold Glow':h<70?'Golden Hour':h<170?'Leaf Calm':h<255?'Monsoon Blue':'Violet Dream';
+}
+function stats(){
+  const n=photos.length,fam={},days={};
+  let weekend=0;
+  for(const p of photos){
+    const a=auraOf(p.color),day=p.date.toLocaleDateString('en-IN',{day:'numeric',month:'long'});
+    fam[a]=(fam[a]||0)+1;days[day]=(days[day]||0)+1;
+    if(p.date.getDay()%6===0)weekend++;
+  }
+  const rank=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
+  const best=rank(days)[0],months=M.map((_,m)=>[new Date(2026,m).toLocaleString('en',{month:'long'}),inSeason([m]).length]).filter(m=>m[1]).sort((a,b)=>b[1]-a[1]);
+  const persona=best[1]>=Math.max(10,n*.15)?['⚡','The Burst Shooter',`${best[1]} photos on ${best[0]}`]
+    :weekend/n>=.45?['🧭','The Weekend Explorer',`${Math.round(weekend/n*100)}% taken on weekends`]
+    :months.length>=9?['📖','The All-Year Storyteller',`${months.length} of 12 months captured`]
+    :['🫶','The Moment Keeper',`Photos from ${Object.keys(days).length} different days`];
+  return {n,aura:rank(fam),best,months,persona,weekend,streak:longestStreak(photos),tb:timeBreakdown()};
+}
+function auraCard(x,u,s){
+  const [from,to,mood]=AURAS[s.aura[0][0]];
+  bg(x,from,to);
+  s.aura.slice(0,3).forEach(([name],i)=>{
+    const cx=W/2+Math.cos(u*3+i*2.1)*150,cy=520+Math.sin(u*3+i*2.1)*150,g=x.createRadialGradient(cx,cy,10,cx,cy,330);
+    g.addColorStop(0,AURAS[name][0]);g.addColorStop(1,AURAS[name][0]+'00');x.fillStyle=g;x.fillRect(0,0,W,H);
+  });
+  text(x,'Your 2026 aura',140,40);
+  s.aura[0][0].split(' ').forEach((word,i)=>text(x,word,490+i*100,88));
+  text(x,mood,880,28);
+  s.aura.slice(0,3).forEach(([name,c],i)=>text(x,`${Math.round(c/s.n*100)}%  ${name}`,1000+i*68,32));
+}
+function personaCard(x,u,s){
+  const [icon,title,why]=s.persona,words=title.split(' ');
+  bg(x,'#120a36','#4a22a8');
+  text(x,'Your photo personality',140,34);
+  x.strokeStyle='#ffb000';x.lineWidth=6;
+  for(let i=0;i<3;i++){x.globalAlpha=1-i*.3;x.beginPath();x.arc(W/2,450,(150+i*45)*ease(u*2),0,7);x.stroke()}
+  x.globalAlpha=1;text(x,icon,505,150);
+  words.slice(0,-1).join(' ').split(/ (?=\S+$)/).forEach((w,i)=>text(x,w,800+i*80,58));
+  text(x,words.at(-1),960,70,'#ffb000');
+  text(x,why,1100,30);
+}
+function topCard(x,u,s){
+  bg(x,'#d9480f','#c2185b');
+  text(x,'Your top months',140,42);
+  s.months.slice(0,5).forEach(([name,c],i)=>{
+    const y=300+i*150;
+    x.fillStyle='#ffffff26';x.fillRect(50,y-80,620,120);
+    x.fillStyle='#fff';x.textAlign='left';x.font='800 48px Unbounded,sans-serif';x.fillText(`${i+1}  ${name}`,80,y,450);
+    x.textAlign='right';x.fillText(c,640,y);
+  });
+  text(x,'Biggest day',1100,30);text(x,`${s.best[0]}: ${s.best[1]}`,1170,44);
+}
+function receiptCard(x,u,s){
+  const name=($('name').value.trim()||'GUEST').toUpperCase();
+  x.fillStyle='#faf6ee';x.fillRect(0,0,W,H);
+  x.fillStyle='#18181b';x.textAlign='center';
+  x.font='700 46px "JetBrains Mono",monospace';
+  x.fillText('2026 RECAP RECEIPT',W/2,120);
+  x.font='500 26px "JetBrains Mono",monospace';
+  x.fillText(`ORDER FOR: ${name}`,W/2,175);
+  const dash=y=>{x.setLineDash([10,8]);x.strokeStyle='#18181b';x.lineWidth=3;x.beginPath();x.moveTo(56,y);x.lineTo(W-56,y);x.stroke();x.setLineDash([])};
+  dash(215);
+  const rows=[
+    ['TOTAL MEMORIES',String(s.n)],
+    ['MONTHS CAPTURED',`${s.months.length}/12`],
+    ['WEEKEND BURSTS',String(s.weekend)],
+    ['GOLDEN HOUR COUNT',String(s.tb.golden)],
+    ['LATE-NIGHT SHOOTS',String(s.tb.night)],
+    ['LONGEST STREAK',`${s.streak} DAYS`],
+    ['DIRECTOR’S CUT ★',String(starred.size)],
+    ['TOP AURA',s.aura[0][0].toUpperCase()],
+  ];
+  let y=290;
+  rows.forEach(([k,v])=>{
+    x.textAlign='left';x.font='500 28px "JetBrains Mono",monospace';x.fillText(k,64,y);
+    x.textAlign='right';x.font='700 30px "JetBrains Mono",monospace';x.fillText(v,W-64,y);
+    y+=76;
+  });
+  dash(y-20);
+  x.textAlign='center';x.font='700 34px "JetBrains Mono",monospace';
+  x.fillText(`PEAK: ${s.best[0].toUpperCase()} (${s.best[1]})`,W/2,y+46);
+  // Faux barcode
+  let bx=130;
+  for(let i=0;i<38;i++){const bw=(i*7+s.n)%4+2;x.fillRect(bx,y+90,bw,95);bx+=bw+((i*3)%5+4)}
+  x.font='500 22px "JetBrains Mono",monospace';
+  x.fillText('THANK YOU FOR LIVING 2026',W/2,y+230);
+}
+
+function renderCards(){
+  if(!photos.length)return;
+  const s=stats();
+  $('cards').replaceChildren(...[auraCard,personaCard,topCard,receiptCard].map((draw,i)=>{
+    const box=el('div'),c=canvas(W,H);
+    box.append(c);draw(c.getContext('2d'),1,s);
+    const label=i===3?'Save receipt':'Save card';
+    el('button',label,box).onclick=async()=>{
+      try{await saveFile(`my-2026-card-${i+1}.png`,await toBlob(c,'image/png'))}
+      catch{toast('The card wasn’t saved.')}
+    };
+    return box;
+  }));
+}
+
+// --- Junk-Journal Scrapbook Collage Studio ---
+function makeDraggable(node,board){
+  let ox=0,oy=0,sx=0,sy=0,dragging=false;
+  node.onpointerdown=e=>{
+    dragging=true;node.setPointerCapture(e.pointerId);
+    sx=e.clientX;sy=e.clientY;
+    ox=parseFloat(node.style.left)||0;oy=parseFloat(node.style.top)||0;
+    board.append(node);
+  };
+  node.onpointermove=e=>{
+    if(!dragging)return;
+    node.style.left=(ox+e.clientX-sx)+'px';
+    node.style.top=(oy+e.clientY-sy)+'px';
+  };
+  node.onpointerup=()=>{dragging=false};
+}
+function openCollage(seasonName,set){
+  const board=$('collageBoard');
+  board.replaceChildren();
+  $('collageTitle').textContent=`${seasonName} Scrapbook Spread`;
+  $('collageModal').hidden=false;
+  const picks=spread(set,4);
+  picks.forEach((p,i)=>{
+    const d=el('div','',board);d.className='c-item c-photo';
+    const im=el('img','',d);im.src=p.url;im.alt='';
+    d.style.left=(30+(i%2)*190)+'px';
+    d.style.top=(40+Math.floor(i/2)*210)+'px';
+    d.style.transform=`rotate(${(i%2?1:-1)*5}deg)`;
+    makeDraggable(d,board);
+  });
+  $('cAddTape').onclick=()=>{
+    const t=el('div','',board);t.className='c-item c-tape';
+    t.style.left='120px';t.style.top='120px';t.style.transform=`rotate(${(Math.random()*20-10).toFixed(1)}deg)`;
+    makeDraggable(t,board);
+  };
+  $('cAddSticker').onclick=()=>{
+    const s=el('div',STICKERS[Math.floor(Math.random()*STICKERS.length)],board);
+    s.className='c-item c-sticker';s.style.left='140px';s.style.top='160px';
+    makeDraggable(s,board);
+  };
+  $('cAddNote').onclick=()=>{
+    const txt=prompt('Caption text:',`${seasonName} vibes`);
+    if(!txt)return;
+    const n=el('div',txt,board);n.className='c-item c-text';
+    n.style.left='80px';n.style.top='260px';makeDraggable(n,board);
+  };
+  $('cAddStamp').onclick=()=>{
+    const st=el('div',`${seasonName.toUpperCase()} · 2026`,board);
+    st.className='c-item c-stamp';st.style.left='90px';st.style.top='300px';
+    st.style.transform='rotate(-6deg)';makeDraggable(st,board);
+  };
+}
+$('collageClose').onclick=()=>{$('collageModal').hidden=true};
+$('cExport').onclick=async()=>{
+  const board=$('collageBoard'),br=board.getBoundingClientRect();
+  const scale=2,c=canvas(br.width*scale,br.height*scale),x=c.getContext('2d');
+  x.scale(scale,scale);x.fillStyle='#f8f3e8';x.fillRect(0,0,br.width,br.height);
+  for(const node of board.children){
+    const r=node.getBoundingClientRect(),cx=r.left-br.left+r.width/2,cy=r.top-br.top+r.height/2;
+    const rot=node.style.transform.match(/rotate\(([-\d.]+)deg\)/);
+    x.save();x.translate(cx,cy);if(rot)x.rotate(+rot[1]*Math.PI/180);
+    if(node.classList.contains('c-photo')){
+      x.fillStyle='#fff';x.fillRect(-r.width/2,-r.height/2,r.width,r.height);
+      const im=node.querySelector('img');
+      if(im)x.drawImage(im,-r.width/2+6,-r.height/2+6,r.width-12,r.height-28);
+    }else if(node.classList.contains('c-tape')){
+      x.fillStyle='rgba(255,212,102,.75)';x.fillRect(-r.width/2,-r.height/2,r.width,r.height);
+    }else if(node.classList.contains('c-sticker')){
+      x.font='44px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText(node.textContent,0,0);
+    }else if(node.classList.contains('c-text')){
+      x.fillStyle='rgba(255,255,255,.9)';x.fillRect(-r.width/2,-r.height/2,r.width,r.height);
+      x.fillStyle='#1a0f4e';x.font='700 28px Caveat,cursive';x.textAlign='center';x.textBaseline='middle';x.fillText(node.textContent,0,0);
+    }else if(node.classList.contains('c-stamp')){
+      x.strokeStyle='#c92a2a';x.lineWidth=2;x.strokeRect(-r.width/2,-r.height/2,r.width,r.height);
+      x.fillStyle='#c92a2a';x.font='700 13px "JetBrains Mono",monospace';x.textAlign='center';x.textBaseline='middle';x.fillText(node.textContent,0,0);
+    }
+    x.restore();
+  }
+  await saveFile('2026-scrapbook-spread.png',await toBlob(c,'image/png'));
+  toast('Scrapbook spread exported!');
+};
+
+// --- Co-op Recap Export/Import ---
+$('exportCoop').onclick=async()=>{
+  if(!photos.length)return;
+  const s=stats();
+  const payload={
+    name:$('name').value.trim()||'Friend',
+    total:s.n,
+    monthsCaptured:s.months.length,
+    topMonth:s.months[0]?.[0]||'—',
+    topAura:s.aura[0]?.[0]||'—',
+    persona:s.persona[1],
+    streak:s.streak,
+    notes:chapterNotes
+  };
+  await saveFile('my-2026-coop-manifest.json',new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));
+  toast('Co-op JSON exported! Share it with a friend.');
+};
+$('importCoopBtn').onclick=()=>$('coopImport').click();
+$('coopImport').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+    const friend=JSON.parse(await f.text());
+    const mine=stats();
+    $('coopPanel').hidden=false;
+    $('coopGrid').replaceChildren(
+      ...[
+        {who:$('name').value.trim()||'You',total:mine.n,topMonth:mine.months[0]?.[0]||'—',topAura:mine.aura[0]?.[0]||'—',persona:mine.persona[1],streak:mine.streak},
+        {who:friend.name||'Friend',total:friend.total??0,topMonth:friend.topMonth||'—',topAura:friend.topAura||'—',persona:friend.persona||'—',streak:friend.streak??0}
+      ].map(m=>{
+        const d=el('div');d.className='coop-card';
+        el('strong',m.who,d);
+        el('p',`Photos: ${m.total}\nTop month: ${m.topMonth}\nAura: ${m.topAura}\nPersona: ${m.persona}\nStreak: ${m.streak} days`,d).style.whiteSpace='pre-line';
+        return d;
+      })
+    );
+    toast(`Loaded ${friend.name||'Friend'}’s recap!`);
+  }catch{toast('Invalid Co-op JSON file.')}
+  e.target.value='';
+};
+
+async function store(mode,work){
+  try{
+    const db=await new Promise((ok,no)=>{const r=indexedDB.open('recap2026',1);r.onupgradeneeded=()=>r.result.createObjectStore('photos',{keyPath:'key'});r.onsuccess=()=>ok(r.result);r.onerror=no});
+    return await new Promise((ok,no)=>{const t=db.transaction('photos',mode),r=work(t.objectStore('photos'));t.oncomplete=()=>ok(r?.result);t.onerror=t.onabort=no});
+  }catch{return null}
+}
+
+let W=720,H=1280,audio=new Audio(),raf,run=0,recorder,sink,audioCtx;
+audio.loop=true;
+function applyRatio(){
+  const v=$('ratio').value;
+  if(v==='4:5'){W=720;H=900}
+  else if(v==='1:1'){W=720;H=720}
+  else{W=720;H=1280}
+  $('stage').width=W;$('stage').height=H;
+}
+$('ratio').onchange=applyRatio;
+
+const ease=t=>1-(1-Math.max(0,Math.min(1,t)))**3;
+function cover(x,im,cx,cy,w,h){const k=Math.max(w/im.width,h/im.height),sw=w/k,sh=h/k;x.drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,cx-w/2,cy-h/2,w,h)}
+function polaroid(x,im,cx,cy,w,turn,cap){
+  x.save();x.translate(cx,cy);x.rotate(turn);x.shadowColor='#0007';x.shadowBlur=30;x.fillStyle='#fff';
+  x.fillRect(-w/2-12,-w*.625-12,w+24,w*1.25+(cap?84:24));x.shadowBlur=0;cover(x,im,0,0,w,w*1.25);
+  if(cap){x.fillStyle='#1a0f4e';x.textAlign='center';x.font='700 48px Caveat,cursive';x.fillText(cap,0,w*.625+54)}
+  x.restore();
+}
+function text(x,str,y,size,color='#fff'){x.fillStyle=color;x.textAlign='center';x.font=`800 ${size}px Unbounded,sans-serif`;x.fillText(str,W/2,y,W-60)}
+function wrap(x,str,y){(str.match(/.{1,22}(\s|$)/g)||[str]).forEach((l,i)=>text(x,l.trim(),y+i*56,36))}
+function bg(x,a,b){const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,W,H)}
+
+function build(a){
+  const n=a.length,at=i=>a[i%n].im,name=$('name').value.trim(),credit=$('musicCredit').value.trim(),list=[];
+  const scene=(secs,draw)=>list.push([secs,draw]);
+  const counts=M.map((_,m)=>inSeason([m]).length),max=Math.max(...counts,1),top=counts.indexOf(max);
+  scene(3.5,(x,u)=>{
+    bg(x,'#ffb000','#ff2e7e');
+    text(x,name?`${name}’s`:'My',H*.14,52,'#1a0f4e');
+    text(x,'2026',H*.26,Math.min(140,H*.12),'#1a0f4e');
+    polaroid(x,at(0),W/2,H*.56,Math.min(360,H*.32),(1-ease(u*2))*2-.05);
+    text(x,'rewound',H*.9,58);
+    if(credit)text(x,`♪ ${credit}`,H*.95,22,'#1a0f4e');
+  });
+  scene(4,(x,u,t)=>{
+    bg(x,'#120a36','#2a1670');
+    for(let c=0;c<4;c++)for(let r=-2;r<8;r++)cover(x,at(c*5+r+2),c*180+90,r*240+120+(c%2?1:-1)*t*60,168,228);
+    x.fillStyle='#120a36cc';x.fillRect(0,H/2-70,W,140);text(x,'All those moments',H/2+15,40);
+  });
+  scene(3.5,(x,u)=>{
+    bg(x,'#00b89f','#4c7dff');text(x,'Your busiest month',H*.18,38);text(x,new Date(2026,top).toLocaleString('en',{month:'long'}),H*.31,80);
+    counts.forEach((c,i)=>{const h=c/max*(H*.36)*ease(u*1.8);x.fillStyle=i===top?'#ffb000':'#fff';x.fillRect(48+i*53,H*.8-h,40,h);x.font='700 22px system-ui';x.textAlign='center';x.fillText(M[i][0],68+i*53,H*.84)});
+  });
+  const s=stats();
+  for(const cDraw of [auraCard,personaCard,receiptCard])scene(4,(x,u)=>{
+    x.save();const sc=Math.min(W/720,H/1280);x.translate((W-720*sc)/2,(H-1280*sc)/2);x.scale(sc,sc);
+    const prevW=W,prevH=H;W=720;H=1280;cDraw(x,u,s);W=prevW;H=prevH;x.restore();
+  });
+  for(const [season,months,color] of S){
+    const set=a.filter(q=>months.includes(q.p.date.getMonth()));
+    if(!set.length)continue;
+    scene(2,(x,u)=>{bg(x,color,'#120a36');text(x,season,H*.44,50+30*ease(u*3));wrap(x,line(season),H*.56)});
+    spread(set,4).forEach((q,i)=>scene(1.7,(x,u)=>{
+      const side=i%2?1:-1;bg(x,color,'#120a36');
+      polaroid(x,q.im,W/2+(1-ease(u*2.5))*side*W,H*.5,Math.min(440,H*.38),side*.06,q.p.date.toLocaleDateString('en-IN',{day:'numeric',month:'short'}));
+    }));
+  }
+  const favs=a.filter(q=>starred.has(q.p.key));
+  if(favs.length){
+    scene(2.2,(x,u)=>{bg(x,'#ff2e7e','#120a36');text(x,'DIRECTOR’S CUT',H*.48,54);text(x,'★ your favorite frames',H*.56,28)});
+    favs.slice(0,5).forEach(q=>scene(1.8,(x,u)=>{const z=1+.14*u;cover(x,q.im,W/2,H/2,W*z,H*z)}));
+  }
+  scene(4,(x,u)=>{
+    bg(x,'#7b3ff2','#120a36');
+    polaroid(x,at(n-1),W/2,H*.44,Math.min(360,H*.32),.05*Math.sin(u*6));
+    wrap(x,story.closing||'Hello, 2027.',H*.78);
+    if(credit)text(x,`♪ ${credit}`,H*.93,24,'#ffb000');
+  });
+  return list;
+}
+
+async function play(){
+  stop();applyRatio();
+  const me=run;
+  const a=await Promise.all(spread(photos,28).map(async p=>({p,im:await decodeImage(p.blob)})));
+  await document.fonts.ready;
+  if(me!==run)return;
+  const list=build(a),x=$('stage').getContext('2d'),end=list.reduce((sum,c)=>sum+c[0],0);
+  let t0=performance.now();
+  $('show').hidden=false;$('show').onclick=null;$('slide').hidden=true;$('cap').textContent='';
+  $('stage').hidden=$('rec').hidden=$('favNow').hidden=false;
+  activeScenePhoto=a[0]?.p||null;
+  if(audio.src){audio.currentTime=0;audio.play().catch(()=>{})}
+  const frame=now=>{
+    const passed=Math.max(0,(now-t0)/1000);
+    if(passed>=end){recorder?.stop();audio.pause();return}
+    let t=passed,i=0;
+    while(t>=list[i][0])t-=list[i++][0];
+    list[i][1](x,t/list[i][0],t);
+    x.fillStyle='#fff';x.fillRect(24,24,(W-48)*passed/end,6);
+    raf=requestAnimationFrame(frame);
+  };
+  $('stage').onclick=()=>{
+    if(recorder)return;
+    const passed=(performance.now()-t0)/1000;
+    let sum=0;
+    for(const c of list){sum+=c[0];if(sum>passed)break}
+    t0-=(sum-passed)*1000;
+  };
+  raf=requestAnimationFrame(frame);
+}
+
+$('favNow').onclick=e=>{
+  e.stopPropagation();
+  if(!activeScenePhoto)return;
+  toggleStar(activeScenePhoto.key);
+  toast(starred.has(activeScenePhoto.key)?'Added to Director’s Cut ★':'Removed from Director’s Cut');
+};
+
+function stop(){
+  run++;cancelAnimationFrame(raf);audio.pause();
+  if(recorder){recorder.onstop=null;recorder.stop();recorder=null}
+  $('show').hidden=true;
+}
+
+async function record(){
+  if(!window.MediaRecorder||!$('stage').captureStream||!['video/mp4','video/webm'].some(m=>MediaRecorder.isTypeSupported(m))){
+    toast('This mobile browser can’t record video directly. Try Chrome on Android or screen-record the recap.',5500);
+    return;
+  }
+  if(audio.src&&!sink){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const source=audioCtx.createMediaElementSource(audio);
+    sink=audioCtx.createMediaStreamDestination();
+    source.connect(sink);source.connect(audioCtx.destination);
+  }
+  audioCtx?.resume();
+  await play();
+  if($('show').hidden)return;
+  const stream=$('stage').captureStream(30);
+  if(audio.src)stream.addTrack(sink.stream.getAudioTracks()[0]);
+  const type=['video/mp4','video/webm'].find(m=>MediaRecorder.isTypeSupported(m)),chunks=[];
+  recorder=new MediaRecorder(stream,{mimeType:type,videoBitsPerSecond:4e6});
+  recorder.ondataavailable=e=>chunks.push(e.data);
+  recorder.onstop=async()=>{
+    recorder=null;
+    try{await saveFile('my-2026-recap.'+(type.includes('mp4')?'mp4':'webm'),new Blob(chunks,{type}))}
+    catch{toast('The video wasn’t saved.')}
+  };
+  recorder.start();
+  toast('Recording. Keep this screen open until the story ends.',5000);
+}
+$('rec').onclick=record;
+$('music').onchange=e=>{const f=e.target.files[0];if(f)audio.src=URL.createObjectURL(f)};
+
+async function write(){
+  if(!sample)return;
+  $('ai').disabled=true;toast('Claude is looking through your year…',0);
+  try{
+    const limits=await sample.limits();
+    const picks=spread(photos,Math.min(8,limits.images?.maxCount||4));
+    story=await sample.json(`These ${picks.length} photos are from one person’s 2026, in this order, taken on: ${picks.map(p=>p.date.toDateString()).join('; ')}. Write a warm recap in simple words. Describe only what is visible and do not identify anyone. Reply with only JSON: {"title":"","intro":"","seasons":{"Winter":"","Summer":"","Monsoon":"","Autumn":"","Year end":""},"closing":""}. Title: up to 6 words. Intro, closing (looking to 2027) and each season: one short sentence.`,{images:picks.map(p=>p.blob)});
+    render();toast('');
+  }catch(e){if(e.code==='not_granted'||e.code==='sampling_disabled')$('ai').hidden=true;toast(e.code==='rate_limited'?'Usage limit reached. Try again later.':'The story couldn’t be written.')}
+  $('ai').disabled=false;
+}
+
+async function poster(){
+  const c=canvas(1080,1920),x=c.getContext('2d');
+  x.fillStyle='#1b1f4a';x.fillRect(0,0,1080,1920);
+  x.fillStyle='#fff';x.font='800 190px Unbounded,sans-serif';x.fillText('2026',60,290);
+  x.font='600 46px system-ui,sans-serif';x.fillText(story.title||'My year in colour',70,380,940);
+  const w=960/photos.length;
+  photos.forEach((p,i)=>{x.fillStyle=p.color;x.fillRect(60+i*w,430,w+1,90)});
+  const picks=spread(photos,9);
+  for(let i=0;i<picks.length;i++){
+    const im=await decodeImage(picks[i].blob),s=Math.min(im.width,im.height);
+    x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,60+i%3*325,560+Math.floor(i/3)*325,310,310);
+  }
+  x.fillStyle='#fff';x.font='40px system-ui,sans-serif';
+  x.fillText($('stats').textContent,60,1640,960);
+  x.fillText(story.closing||'Hello, 2027.',60,1760,960);
+  try{await saveFile('my-2026-recap.png',await toBlob(c,'image/png'))}
+  catch{toast('The poster wasn’t saved.')}
+}
+
+$('pick').onchange=e=>{add(e.target.files);e.target.value=''};
+document.ondragover=e=>e.preventDefault();
+document.ondrop=e=>{e.preventDefault();add(e.dataTransfer.files)};
+$('play').onclick=play;$('ai').onclick=write;$('save').onclick=poster;
+$('close').onclick=e=>{e.stopPropagation();stop()};
+document.onkeydown=e=>{if(e.key==='Escape'){$('collageModal').hidden=true;stop()}};
+$('reset').onclick=()=>{
+  photos.forEach(p=>URL.revokeObjectURL(p.url));photos=[];story={};
+  starred.clear();saveStars();
+  $('resume').hidden=true;store('readwrite',os=>{os.clear()});location.hash='home';
+};
+$('choose').onclick=$('more').onclick=()=>$('pick').click();
+onhashchange=route;route();
+$('resume').onclick=()=>{location.hash='recap'};
+store('readonly',os=>os.getAll()).then(rows=>{
+  if(!rows?.length||photos.length)return;
+  photos=rows.map(r=>({...r,date:new Date(r.date),url:URL.createObjectURL(r.blob)})).sort((a,b)=>a.date-b.date);
+  $('resume').hidden=false;route();
+});
+window.claude?.use('sample').then(async s=>{if(s&&(await s.limits()).images){sample=s;$('ai').hidden=false}});
+window.claude?.use('downloads').then(d=>{if(d){downloads=d;route()}});
+</script>
+</body>
+</html>
