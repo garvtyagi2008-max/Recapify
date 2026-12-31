@@ -184,7 +184,7 @@ figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
 <h2>Your year, replayed</h2>
 <p>Pick as many photos as you like. Your recap builds itself — privately on your device.</p>
 <p><input id="name" type="text" placeholder="Your name (optional)" aria-label="Your name" maxlength="20"></p>
-<p><label>Music for your story (optional)<br><input id="music" type="file" accept="audio/*"></label></p>
+<p><label>Music for your story (optional)<br><select id="presetMusic" aria-label="Choose preset music"><option value="">None / Upload my own</option><option value="custom" disabled>Custom file</option></select> <button id="musicPreview" type="button" disabled>Play preview</button> <input id="music" type="file" accept="audio/*"></label></p>
 <p><input id="musicCredit" class="credit-input" type="text" placeholder="Song / Artist credit for video (optional)" maxlength="50"></p>
 <button id="choose" class="go">Choose photos</button> <button id="resume" hidden>Open my saved recap</button>
 <div class="fan" aria-hidden="true"><i style="--a:#ffb000;--b:#ff2e7e;--r:-14deg"></i><i style="--a:#4c7dff;--b:#00b89f;--r:-6deg"></i><i style="--a:#ff2e7e;--b:#7b3ff2;--r:2deg"></i><i style="--a:#00b89f;--b:#ffb000;--r:9deg"></i><i style="--a:#7b3ff2;--b:#4c7dff;--r:15deg"></i></div>
@@ -270,6 +270,13 @@ figure img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
   </div>
   <div id="collageBoard" class="collage-board"></div>
 </div>
+<p>
+  Total Visits: <span id="vercount_value_site_pv">Loading...</span> |
+  Unique Visitors: <span id="vercount_value_site_uv">Loading...</span>
+</p>
+
+<script defer src="https://events.vercount.one/js"></script>
+
 
 <script>
 const $=id=>document.getElementById(id);
@@ -771,7 +778,56 @@ async function store(mode,work){
 }
 
 let W=720,H=1280,audio=new Audio(),raf,run=0,recorder,sink,audioCtx;
+audio.crossOrigin='anonymous';
 audio.loop=true;
+const musicPreview=$('musicPreview');
+function syncMusicPreview(){
+  musicPreview.disabled=!audio.src;
+  musicPreview.textContent=audio.paused?'Play preview':'Pause preview';
+}
+audio.addEventListener('play',syncMusicPreview);
+audio.addEventListener('pause',syncMusicPreview);
+musicPreview.onclick=async()=>{
+  if(!audio.src)return;
+  if(!audio.paused){audio.pause();return}
+  audio.currentTime=0;
+  try{await audio.play()}
+  catch(error){console.error('Music preview playback failed.',error);toast('Could not play the selected audio file.')}
+};
+let presetTracks=[],selectedPreset=null,customMusicCredit=false;
+const presetMusic=$('presetMusic'),musicCredit=$('musicCredit');
+async function loadPresetMusic(){
+  const response=await fetch('./public/music/music-manifest.json');
+  if(!response.ok)throw new Error(`Music manifest request failed: ${response.status}`);
+  const tracks=await response.json();
+  if(!Array.isArray(tracks))throw new Error('Music manifest must be an array');
+  for(const track of tracks){
+    if(typeof track.name!=='string'||!track.name||typeof track.src!=='string'||!track.src.startsWith('./public/music/')){
+      throw new Error('Music manifest contains an invalid track');
+    }
+    const option=document.createElement('option');
+    option.value=track.src;option.textContent=track.name;
+    presetMusic.insertBefore(option,presetMusic.querySelector('option[value="custom"]'));
+  }
+  presetTracks=tracks;
+}
+loadPresetMusic().catch(error=>{
+  console.error('Could not load the built-in music list.',error);
+  toast('Built-in tracks unavailable. Generate the music list and open the app over HTTP.');
+});
+musicCredit.addEventListener('input',()=>{customMusicCredit=true});
+presetMusic.onchange=()=>{
+  const track=presetTracks.find(item=>item.src===presetMusic.value);
+  if(!track){
+    audio.pause();audio.removeAttribute('src');audio.load();
+    syncMusicPreview();
+    $('music').value='';selectedPreset=null;
+    return;
+  }
+  if(!customMusicCredit||(selectedPreset&&musicCredit.value===selectedPreset.name))musicCredit.value=track.name;
+  audio.pause();audio.src=track.src;audio.load();syncMusicPreview();
+  $('music').value='';selectedPreset=track;
+};
 function applyRatio(){
   const v=$('ratio').value;
   if(v==='4:5'){W=720;H=900}
@@ -914,7 +970,13 @@ async function record(){
   toast('Recording. Keep this screen open until the story ends.',5000);
 }
 $('rec').onclick=record;
-$('music').onchange=e=>{const f=e.target.files[0];if(f)audio.src=URL.createObjectURL(f)};
+$('music').onchange=e=>{
+  const f=e.target.files[0];
+  if(!f)return;
+  audio.src=URL.createObjectURL(f);
+  syncMusicPreview();
+  presetMusic.value='custom';selectedPreset=null;
+};
 
 async function write(){
   if(!sample)return;
@@ -969,7 +1031,5 @@ store('readonly',os=>os.getAll()).then(rows=>{
 window.claude?.use('sample').then(async s=>{if(s&&(await s.limits()).images){sample=s;$('ai').hidden=false}});
 window.claude?.use('downloads').then(d=>{if(d){downloads=d;route()}});
 </script>
-<script data-goatcounter="https://garvrecipes.goatcounter.com/count"
-        async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
